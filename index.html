@@ -126,6 +126,85 @@
             </div>
         </section>
 
+        <!-- ============ SECTION 3: TIME + DISTRIBUTIONS ============ -->
+        <section id="distributions">
+            <h2>3. Squeezed Against the Ceiling</h2>
+            <p class="section-subtitle">How the whole spread of course grades moved up and narrowed between 2006 and 2025</p>
+            <p>
+                Counting A grades tells only part of the story. Here we give every course section at the University
+                of Illinois a single number: its <strong>average grade</strong> on the usual 0&ndash;4.0 scale
+                (4.0&nbsp;=&nbsp;A, 3.0&nbsp;=&nbsp;B, 2.0&nbsp;=&nbsp;C). That gives about 5,000 numbers a year, and we
+                look at how they are <em>spread out</em>: which averages are typical, which are rare, and how that changed over time.
+            </p>
+            <p>
+                The spread matters as much as the average. A grade is useful to a university or an employer when it
+                <strong>tells students apart</strong>. If almost every course hands out averages close to 4.0, there is
+                little room left at the top, and an A says less about who did the best work. That is what
+                &ldquo;squeezed against the ceiling&rdquo; means.
+            </p>
+
+            <!-- Chart 1 (time): Fan chart -->
+            <figure class="chart-block">
+                <h3>The typical course average rose from 3.26 to 3.65</h3>
+                <p class="chart-note">
+                    Average grade of the median course section each year (Spring and Fall), with the band that holds the
+                    middle half and the middle 80% of all sections. The bottom of the band rose much faster than the top,
+                    which is already close to 4.0, so the band narrowed. Hover to read any year.
+                </p>
+                <div class="legend" data-legend="fan"></div>
+                <div id="chart-fan" class="chart"></div>
+            </figure>
+
+            <!-- Chart 2 (extra: time + distribution): Ridgeline -->
+            <figure class="chart-block">
+                <h3>Every year the curve slides right and piles up near 4.0</h3>
+                <p class="chart-note">
+                    Each ridge is a smoothed histogram (a kernel density estimate) of all course averages in one year:
+                    the higher the ridge, the more courses have that average. The short dark line marks the median.
+                    The jump between 2019 and 2020 is the pandemic; the ridges after 2022 keep moving in the same direction.
+                    (Fewer than 1 in 500 course averages are below 2.0; they are left off the axis.)
+                </p>
+                <div class="legend" data-legend="ridge"></div>
+                <div id="chart-ridgeline" class="chart"></div>
+            </figure>
+
+            <!-- Chart 3 (distribution): Split violin -->
+            <figure class="chart-block">
+                <h3>Undergraduate courses moved most; graduate courses were already near the top</h3>
+                <p class="chart-note">
+                    Course averages by course level, 2019 (left half of each violin) vs 2025 (right half). The wider the
+                    shape, the more courses have that average. The thick white line is the median; the thin lines mark the
+                    middle half of courses.
+                </p>
+                <div class="legend" data-legend="violin"></div>
+                <div id="chart-violin" class="chart"></div>
+            </figure>
+
+            <!-- Chart 4 (distribution): Box plot + jitter -->
+            <figure class="chart-block">
+                <h3>In 2025, a typical Business course averaged 3.80, a typical Math course 3.18</h3>
+                <p class="chart-note">Every course section in twelve of the largest subjects in 2025, sorted by median. How to read it:</p>
+                <ul class="reading-guide">
+                    <li>each dot is one course section (dots are spread up and down only so they do not overlap);</li>
+                    <li>the box holds the middle half of the sections, and the thick line inside it is the median;</li>
+                    <li>the whiskers reach the lowest and highest sections that are not unusually far from the box; dots beyond them are unusual courses.</li>
+                </ul>
+                <div id="chart-boxplot" class="chart"></div>
+            </figure>
+
+            <div class="caveat">
+                <h3>What these charts do and do not show</h3>
+                <p>
+                    They show that course averages rose across the whole range, and that the gap between the
+                    lowest-graded and highest-graded courses shrank, so grades now separate students less than they
+                    used to. They do not show individual students: a course average of 3.6 still hides students with
+                    a C. The dataset only includes sections with at least 21 graded students, and, as in section 2,
+                    the shift began long before ChatGPT and jumped in 2020 with the pandemic. AI may be one cause
+                    among several, not the only one.
+                </p>
+            </div>
+        </section>
+
     </main>
 
     <footer class="site-footer">
@@ -142,5 +221,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script src="js/charts.js"></script>
+    <script src="js/distributions.js"></script>
 </body>
 </html>

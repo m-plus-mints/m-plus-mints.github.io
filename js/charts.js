@@ -73,12 +73,27 @@ function buildLegends() {
         ],
         heat: ["under 40%", "40–50%", "50–60%", "60–70%", "70–80%", "80% or more"]
             .map((label, i) => ({ cls: `heat-${i}`, label })),
+        // Section 3
+        fan: [
+            { cls: "fan-median", label: "Median course", line: true },
+            { cls: "fan-inner", label: "Middle 50% of courses" },
+            { cls: "fan-outer", label: "Middle 80% of courses" },
+        ],
+        ridge: [
+            { cls: "fill-2019", label: "2019 (before)" },
+            { cls: "fill-2025", label: "2025 (after)" },
+            { cls: "ridge-other", label: "Other years" },
+        ],
+        violin: [
+            { cls: "fill-2019", label: "2019 (left half)" },
+            { cls: "fill-2025", label: "2025 (right half)" },
+        ],
     };
     d3.selectAll(".legend").each(function () {
         const items = defs[this.dataset.legend] || [];
         d3.select(this).selectAll(".legend-item").data(items).join("span")
             .attr("class", "legend-item")
-            .html(d => `<span class="swatch ${d.cls}${d.dot ? " dot" : ""}"></span>${d.label}`);
+            .html(d => `<span class="swatch ${d.cls}${d.dot ? " dot" : ""}${d.line ? " line" : ""}"></span>${d.label}`);
     });
 }
 
@@ -359,6 +374,6 @@ Promise.all([
     drawDumbbell(bySubject);
 }).catch(err => {
     console.error(err);
-    d3.selectAll(".chart").append("p").attr("class", "chart-note")
+    d3.selectAll("#grades .chart").append("p").attr("class", "chart-note")
         .text("The chart data could not be loaded. If you opened this file directly, serve the folder over HTTP instead.");
 });

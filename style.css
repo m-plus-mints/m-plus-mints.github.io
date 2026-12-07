@@ -24,6 +24,12 @@
     --heat-3: #338ced;
     --heat-4: #2370cd;
     --heat-5: #0e3d7e;
+
+    /* Section 3: percentile bands reuse the sequential blue; one neutral for context ridges */
+    --fan-outer: var(--heat-0);
+    --fan-inner: var(--heat-1);
+    --fan-median: var(--grade-a);
+    --context: #c5cedb;
 }
 
 /* ===== Base ===== */
@@ -157,11 +163,12 @@ section + section { border-top: 1px solid var(--rule); }
     opacity: 0;
     transition: opacity 100ms;
     z-index: 10;
-    max-width: 260px;
+    max-width: 320px;
 }
 .tooltip.is-visible { opacity: 1; }
 .tooltip .tt-title { font-weight: 500; margin-bottom: 4px; }
 .tooltip .tt-row { display: flex; align-items: center; gap: 6px; }
+.tooltip .tt-row { white-space: nowrap; }
 .tooltip .tt-row .tt-value { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
 
 /* ===== Footer ===== */
@@ -181,6 +188,34 @@ section + section { border-top: 1px solid var(--rule); }
 @media (max-width: 560px) {
     .site-footer { flex-direction: column; align-items: flex-start; }
 }
+
+/* ===== Section 3: time + distributions ===== */
+.fan-outer  { fill: var(--fan-outer); }
+.fan-inner  { fill: var(--fan-inner); }
+.fan-median { fill: none; stroke: var(--fan-median); stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; }
+.fan-end    { fill: var(--fan-median); }
+.crosshair  { stroke: var(--text-muted); stroke-width: 1px; }
+
+.ridge-other { fill: var(--context); }
+.ridge { stroke: var(--surface); stroke-width: 1.5px; stroke-linejoin: round; }
+.ridge-median { stroke: var(--unige-blue); stroke-width: 1.5px; }
+
+.violin-median   { stroke: var(--surface); stroke-width: 2.5px; }
+.violin-quartile { stroke: var(--surface); stroke-width: 1px; }
+
+.jitter-dot { fill: var(--year-2025); fill-opacity: 0.35; }
+.box        { fill: var(--surface); fill-opacity: 0.55; stroke: var(--unige-blue); stroke-width: 1.5px; }
+.box-median { stroke: var(--unige-blue); stroke-width: 3px; }
+.whisker    { stroke: var(--unige-blue); stroke-width: 1.5px; }
+
+.swatch.fan-outer   { background: var(--fan-outer); }
+.swatch.fan-inner   { background: var(--fan-inner); }
+.swatch.fan-median  { background: var(--fan-median); }
+.swatch.ridge-other { background: var(--context); }
+.swatch.line { height: 3px; width: 16px; border-radius: 2px; }
+
+.reading-guide { margin: 0 0 12px; padding-left: 20px; color: var(--text-muted); font-size: 0.95rem; }
+.reading-guide li { margin-bottom: 2px; }
 
 /* The waffle reads best at a fixed, modest size */
 #chart-waffle svg { max-width: 480px; min-width: 0; }
