@@ -2,6 +2,8 @@
 
 **How AI Is Changing the Value of Grades and Degrees**: Data Visualization project, team M+Mints (University of Genoa, 2026).
 
+This repository holds the course assignments. The final project is a separate website: [grades-after-ai](https://github.com/m-plus-mints/grades-after-ai).
+
 Live site: https://m-plus-mints.github.io/
 
 Data sources: [University of Illinois GPA dataset](https://github.com/wadefagen/datasets/tree/main/gpa) (Wade Fagen-Ulmschneider, from University of Illinois public releases) and U.S. Census Bureau American Community Survey 2024 1-year estimates, [table B15003](https://data.census.gov/table/ACSDT1Y2024.B15003), retrieved via Census Reporter. The website's Methodology section documents cleaning, assumptions, processing and limitations.
@@ -12,7 +14,7 @@ Data sources: [University of Illinois GPA dataset](https://github.com/wadefagen/
 |---|---|
 | `index.html` | The page: header with tabs, hero, introduction, sections 2–4, conclusion/verdict, methodology, footer |
 | `style.css` | All styling, including chart colours (SVG uses CSS classes only, no inline styles) |
-| `js/ui.js` | Page behaviour: tabs, side panel, back-to-top button, light/dark theme, chart entrances, legend filters, data tables |
+| `js/ui.js` | Page behaviour: tabs, side panel, back-to-top button, chart entrances, legend filters, data tables |
 | `js/hero.js` | The 100-square picture on the home tab, with its year slider |
 | `js/charts.js` | Shared chart helpers (tooltip, hover, legend entries) + the section 2 charts, D3.js v7 |
 | `js/distributions.js` | The section 3 charts |
@@ -25,9 +27,9 @@ Data sources: [University of Illinois GPA dataset](https://github.com/wadefagen/
 
 ## Design
 
-- **Tabs:** each course assignment has its own tab (Comparing categories, Time & distributions, Map), between Home and Verdict / Methodology. A tab is a normal `#section` link, so it can be bookmarked and the Back button works. Without JavaScript the page is one long scroll.
+- **Tabs:** each course assignment has its own tab (Assignment 1: Comparing categories, Assignment 2: Time + distributions, Displaying maps), between Home and Verdict / Methodology. A tab is a normal `#section` link, so it can be bookmarked and the Back button works. Without JavaScript the page is one long scroll.
 - **Side panel:** "On this page" lists the parts of the open tab and marks the one being read; on phones it is a closed list at the top of the tab. It is built from the `data-nav` labels in `index.html`. The idea of a side panel and of charts that build themselves comes from a classmates' project, [Rucos](https://github.com/Faasol/DV-website); the code here is our own.
-- **Colour:** purple and yellow-orange (near-opposites on the colour wheel, and free of the "correct" or "forest" meaning green would carry), defined once as tokens at the top of `style.css`; the dark theme only redefines those tokens. Purple shades mean the share of A grades, yellow-orange vs purple means 2019 vs 2025, and yellow-orange shades mean the share of degree holders on the map. The 2019/2025 pair and the four grade shades were checked for colour-blind separation and contrast in both themes.
+- **Colour:** purple and yellow-orange (near-opposites on the colour wheel, and free of the "correct" or "forest" meaning green would carry), defined once as tokens at the top of `style.css`. Purple shades mean the share of A grades, yellow-orange vs purple means 2019 vs 2025, and yellow-orange shades mean the share of degree holders on the map. The 2019/2025 pair and the four grade shades were checked for colour-blind separation and contrast.
 - **Typography:** Roboto Slab for headings, Fira Sans for text; body text 17px, at most about 70 characters a line.
 - **Interaction:** tooltips on every chart, legend entries that single out one group when pressed, a year slider on the home tab, and a "Show the numbers" table under every chart.
 - **Performance and motion:** a tab's data is loaded and its charts drawn only when the tab is first opened. Each chart builds itself once, when it first scrolls into view, in the order it should be read (year by year, 2019 before 2025, lowest state to highest). Animations are off for readers who ask their device for reduced motion.

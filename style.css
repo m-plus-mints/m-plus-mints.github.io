@@ -1,13 +1,13 @@
 /* M+Mints: purple and yellow-orange theme.
  * Order: tokens, base, header + tabs, hero, sections, chart cards, chart marks, tooltip, footer, small screens.
- * Every colour is a token. The dark theme only redefines tokens; it never touches a rule.
+ * Every colour is a token.
  */
 
 /* ===== Tokens ===== */
 :root {
     color-scheme: light;
 
-    /* Brand fields: the same in both themes */
+    /* Brand fields */
     --field: #2b1452;
     --field-text: #ffffff;
     --field-muted: #d3c5ec;
@@ -58,48 +58,6 @@
     --sans: 'Fira Sans', 'Segoe UI', system-ui, sans-serif;
     --slab: 'Roboto Slab', Georgia, serif;
     --gutter: max(5vw, 16px);
-}
-
-[data-theme="dark"] {
-    color-scheme: dark;
-
-    --page: #130d20;
-    --surface: #1d1630;
-    --surface-alt: #37290f;
-    --text: #efeaf8;
-    --text-muted: #b9aecd;
-    --heading: #e2d5fa;
-    --link: #c4a8f7;
-    --rule: #3a2f54;
-    --axis-strong: #75688f;
-
-    /* Same idea at night: the strongest value is the brightest */
-    --grade-a: #eadffb;
-    --grade-b: #b999f2;
-    --grade-c: #8a62cf;
-    --grade-df: #6142a0;
-
-    --year-2019: #cf9018;
-    --year-2025: #a77bf0;
-
-    --heat-0: #2f2350;
-    --heat-1: #493478;
-    --heat-2: #6b4fa8;
-    --heat-3: #8e6fd0;
-    --heat-4: #b697ee;
-    --heat-5: #e6dafc;
-
-    --map-0: #46340f;
-    --map-1: #6b4d10;
-    --map-2: #94690a;
-    --map-3: #c98f12;
-    --map-4: #f5bd3a;
-    --map-5: #ffe9b0;
-    --map-outline: #e2d5fa;
-
-    --fan-outer: #3b2b61;
-    --fan-inner: #5d4594;
-    --context: #554a6b;
 }
 
 /* ===== Base ===== */
@@ -163,16 +121,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tabs a[aria-current] { color: var(--field-text); font-weight: 500; border-bottom-color: var(--accent); }
 .tabs a:focus-visible { outline-offset: -4px; }
 
-.theme-toggle {
+.project-link {
     flex: none;
+    display: flex;
+    align-items: center;
     min-height: 44px;
-    padding: 0 16px;
-    background: none;
-    border: 1px solid var(--field-rule);
+    padding: 0 18px;
+    background: var(--accent);
+    color: var(--field);
     border-radius: 22px;
     font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
 }
-.theme-toggle:hover { border-color: var(--accent); }
+.project-link:hover { background: var(--field-text); }
+.site-header .project-link:focus-visible { outline-color: var(--field-text); }
 
 /* With JavaScript one section shows at a time; without it they all do. */
 .has-tabs main > section:not(.is-active) { display: none; }
@@ -531,12 +494,16 @@ path.fan-median { fill: none; stroke: var(--grade-a); stroke-width: 2.5px; strok
 
 /* ===== Small screens ===== */
 @media (max-width: 1099px) { .chart-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 1000px) {
+/* The assignment names need a row of their own below this width. */
+@media (max-width: 1480px) {
     .site-header { flex-wrap: wrap; justify-content: space-between; }
     .tabs { order: 3; flex: 1 0 100%; margin: 0 calc(-1 * var(--gutter)); padding: 0 calc(var(--gutter) - 14px); }
     .tabs a { min-height: 48px; }
-    html { scroll-padding-top: 116px; }
+    .project-link { margin: 6px 0; }
+    .side-panel details { top: 128px; max-height: calc(100vh - 144px); }
+    html { scroll-padding-top: 124px; }
 }
+@media (max-width: 1100px) { .tabs { gap: 0; } .tabs a { padding: 0 9px; } .tabs { padding: 0 calc(var(--gutter) - 9px); } }
 @media (max-width: 860px) {
     .hero, .section-head, .method-grid, .caveat { grid-template-columns: minmax(0, 1fr); }
     .hero-figure { justify-self: start; }

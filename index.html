@@ -13,13 +13,8 @@
 
     <link rel="stylesheet" href="style.css">
     <script>
-        // Before first paint: pick the theme and switch the tabs on (without JS the page is one long scroll).
-        (function (root) {
-            var saved = null;
-            try { saved = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
-            root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-            root.classList.add("has-tabs");
-        })(document.documentElement);
+        // Before first paint: switch the tabs on (without JS the page is one long scroll).
+        document.documentElement.classList.add("has-tabs");
     </script>
 </head>
 <body>
@@ -30,13 +25,13 @@
         <a class="brand" href="#introduction">M<span>+</span>Mints</a>
         <nav class="tabs" aria-label="Sections">
             <a href="#introduction">Home</a>
-            <a href="#grades">Comparing categories</a>
-            <a href="#distributions">Time &amp; distributions</a>
-            <a href="#map">Map</a>
+            <a href="#grades">Assignment 1: Comparing categories</a>
+            <a href="#distributions">Assignment 2: Time + distributions</a>
+            <a href="#map">Displaying maps</a>
             <a href="#conclusion">Verdict</a>
             <a href="#methodology">Methodology</a>
         </nav>
-        <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+        <a class="project-link" href="https://m-plus-mints.github.io/grades-after-ai/">THE ACTUAL PROJECT</a>
     </header>
 
     <main id="content">
@@ -115,7 +110,7 @@
                     <li><strong>Mohammad Hashemi</strong> Prompt and front-end development</li>
                 </ul>
 
-                <nav class="pager" aria-label="Previous and next section"><a class="pager-next" href="#grades"><small>Next</small>Comparing categories</a></nav>
+                <nav class="pager" aria-label="Previous and next section"><a class="pager-next" href="#grades"><small>Next</small>Assignment 1: Comparing categories</a></nav>
             </div>
         </section>
 
@@ -201,7 +196,7 @@
                     </p>
                 </div>
 
-                <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#introduction"><small>Previous</small>Home</a><a class="pager-next" href="#distributions"><small>Next</small>Time &amp; distributions</a></nav>
+                <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#introduction"><small>Previous</small>Home</a><a class="pager-next" href="#distributions"><small>Next</small>Assignment 2: Time + distributions</a></nav>
             </div>
         </section>
 
@@ -292,7 +287,7 @@
                     </p>
                 </div>
 
-                <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#grades"><small>Previous</small>Comparing categories</a><a class="pager-next" href="#map"><small>Next</small>Map</a></nav>
+                <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#grades"><small>Previous</small>Assignment 1: Comparing categories</a><a class="pager-next" href="#map"><small>Next</small>Displaying maps</a></nav>
             </div>
         </section>
 
@@ -358,7 +353,7 @@
                     </p>
                 </div>
 
-                <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#distributions"><small>Previous</small>Time &amp; distributions</a><a class="pager-next" href="#conclusion"><small>Next</small>Verdict</a></nav>
+                <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#distributions"><small>Previous</small>Assignment 2: Time + distributions</a><a class="pager-next" href="#conclusion"><small>Next</small>Verdict</a></nav>
             </div>
         </section>
 
@@ -421,7 +416,7 @@
                     </p>
                 </div>
 
-                <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#map"><small>Previous</small>Map</a><a class="pager-next" href="#methodology"><small>Next</small>Methodology</a></nav>
+                <nav class="pager" aria-label="Previous and next section"><a class="pager-prev" href="#map"><small>Previous</small>Displaying maps</a><a class="pager-next" href="#methodology"><small>Next</small>Methodology</a></nav>
             </div>
         </section>
 

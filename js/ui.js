@@ -1,4 +1,4 @@
-/* Page behaviour: tabs, side panel, back-to-top button, theme switch, chart entrances, legend filters, data tables.
+/* Page behaviour: tabs, side panel, back-to-top button, chart entrances, legend filters, data tables.
  * Loaded before the chart files, which use whenTabOpens(), animate(), drawLegend() and addTable().
  */
 
@@ -151,20 +151,6 @@ window.addEventListener("hashchange", () => {
     if (location.hash !== "#content") showTab(true); // #content is the skip link
 });
 window.addEventListener("beforeprint", () => panels.forEach(p => openCharts(p.id)));
-
-/* ---------- Theme ---------- */
-
-const themeButton = document.getElementById("theme-toggle");
-function labelThemeButton() {
-    themeButton.textContent = document.documentElement.dataset.theme === "dark" ? "Light theme" : "Dark theme";
-}
-themeButton.addEventListener("click", () => {
-    const root = document.documentElement;
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* storage blocked: lasts for this visit */ }
-    labelThemeButton();
-});
-labelThemeButton();
 
 /* ---------- Legends: pressing an entry singles out its marks; pressing it again shows all ---------- */
 
